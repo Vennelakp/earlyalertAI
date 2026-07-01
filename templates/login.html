@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patientt Healthcare - Login</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d0f0fd, #e3ffe7);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Decorative Circles */
+    .background-shapes .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .shape1 {
+      width: 200px;
+      height: 200px;
+      background: #03a9f4;
+      top: -60px;
+      left: -60px;
+    }
+    .shape2 {
+      width: 300px;
+      height: 300px;
+      background: #8bc34a;
+      bottom: -120px;
+      right: -120px;
+    }
+    .shape3 {
+      width: 150px;
+      height: 150px;
+      background: #ff9800;
+      top: 180px;
+      right: 60px;
+    }
+
+    /* Login Card */
+    .login-container {
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+    .login-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    /* Logo Section */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .logo-circle {
+      background: #2196f3;
+      color: white;
+      font-size: 24px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      line-height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .logo-area h2 {
+      font-size: 22px;
+      color: #333;
+    }
+
+    /* Tagline */
+    .tagline {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    /* Form Styling */
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+    input:focus {
+      border-color: #03a9f4;
+      outline: none;
+    }
+
+    /* Submit Button */
+    .login-btn {
+      background: linear-gradient(45deg, #03a9f4, #00bcd4);
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .login-btn:hover {
+      background: linear-gradient(45deg, #00bcd4, #03a9f4);
+    }
+
+    /* Extra Links */
+    .extra-links {
+      margin-top: 15px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .extra-links a {
+      color: #2196f3;
+      text-decoration: none;
+    }
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Decorative Shapes -->
+  <div class="background-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+  </div>
+
+  <!-- Login Form Container -->
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo-area">
+        <div class="logo-circle">🩺</div>
+        <h2>Patientt Healthcare</h2>
+      </div>
+      <p class="tagline">Your health, our priority.</p>
+
+      <form action="/login" method="POST">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+        <div class="extra-links">
+          <a href="#">Forgot Password?</a>
+          <a href="#">Create Account</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

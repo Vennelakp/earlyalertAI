@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Health Advisor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+    }
+
+    .early-alert {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background-color: #ff4d4d;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: #00796b;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    input[type="text"] {
+      padding: 12px 20px;
+      font-size: 16px;
+      width: 300px;
+      border: 2px solid #00796b;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .result-box {
+      max-width: 800px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px auto;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    .result-box h2 {
+      color: #00796b;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .result-box ul {
+      padding-left: 20px;
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #004d40;
+      color: white;
+      padding: 15px 10px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="early-alert">🚨 Early Alert AI</div>
+
+  <div class="header">
+    <h1>Smart Health Advisor</h1>
+    <div class="search-box">
+      <input type="text" id="diseaseInput" placeholder="Enter your symptoms..." />
+      <button onclick="showPrescription()">Get Prescription</button>
+    </div>
+  </div>
+
+  <div class="result-box" id="resultBox" style="display: none;">
+    <h2 id="diseaseTitle">Disease</h2>
+    <ul id="prescriptionList"></ul>
+  </div>
+
+  <footer>
+    &copy; 2025 Smart Health | Stay Safe. Stay Healthy.
+  </footer>
+
+  <script>
+    const prescriptions = {
+      headache: [
+        "Stay hydrated and avoid caffeine.",
+        "Rest in a quiet and dark room.",
+        "Use a cold compress on your forehead.",
+        "Take prescribed pain relievers if needed."
+      ],
+      cold: [
+        "Drink warm fluids and stay hydrated.",
+        "Use steam inhalation for congestion.",
+        "Rest well and eat nutritious food.",
+        "Avoid cold drinks and wear warm clothes."
+      ],
+      fever: [
+        "Drink plenty of fluids to stay hydrated.",
+        "Take paracetamol or ibuprofen if needed.",
+        "Rest and avoid physical exertion.",
+        "Seek medical attention if fever persists over 3 days."
+      ],
+      cough: [
+        "Drink warm water and ginger tea.",
+        "Use a humidifier to moisten air.",
+        "Take cough syrup or lozenges.",
+        "Avoid smoking and dusty areas."
+      ],
+      "breathing problem": [
+        "Use inhaler or bronchodilator as prescribed.",
+        "Avoid allergens and dusty places.",
+        "Do deep breathing exercises daily.",
+        "Seek emergency care if shortness of breath worsens."
+      ]
+    };
+
+    const symptomMap = {
+      headache: ["headache", "migraine", "pain in head", "throbbing"],
+      cold: ["cold", "runny nose", "sneezing", "congestion"],
+      fever: ["fever", "high temperature", "chills", "hot body"],
+      cough: ["cough", "dry cough", "wet cough", "throat irritation"],
+      "breathing problem": ["breathless", "difficulty breathing", "shortness of breath", "wheezing"]
+    };
+
+    function showPrescription() {
+      const input = document.getElementById("diseaseInput").value.trim().toLowerCase();
+      const resultBox = document.getElementById("resultBox");
+      const title = document.getElementById("diseaseTitle");
+      const list = document.getElementById("prescriptionList");
+
+      list.innerHTML = ""; // Clear old results
+
+      let matchedDisease = null;
+
+      for (const disease in symptomMap) {
+        if (symptomMap[disease].some(keyword => input.includes(keyword))) {
+          matchedDisease = disease;
+          break;
+        }
+      }
+
+      if (matchedDisease && prescriptions[matchedDisease]) {
+        title.textContent = matchedDisease.charAt(0).toUpperCase() + matchedDisease.slice(1);
+        prescriptions[matchedDisease].forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          list.appendChild(li);
+        });
+        resultBox.style.display = "block";
+      } else {
+        title.textContent = "Symptoms not recognized";
+        list.innerHTML = "<li>Please try describing common symptoms like 'fever', 'cold', 'cough', etc.</li>";
+        resultBox.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Early Alert AI - Symptom Input</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2e00f371b.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Rubik', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Left Logo */
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      background-color: #8e24aa;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Form Container */
+    .form-container {
+      background-color: #fff;
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      width: 400px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .form-container h2 {
+      color: #6a1b9a;
+      margin-bottom: 30px;
+    }
+
+    .form-container input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 2px solid #ce93d8;
+      background: #f3e5f5;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-container input:focus {
+      border-color: #7b1fa2;
+      background-color: #f8bbd0;
+    }
+
+    /* Submit Button - Fixed Bottom Right */
+    .submit-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff4081;
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 64, 129, 0.3);
+      transition: 0.3s;
+      z-index: 5;
+    }
+
+    .submit-btn:hover {
+      background: #f50057;
+    }
+
+    /* Decorative Bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      background: radial-gradient(circle, #ffccbc, #ffab91);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bubble1 {
+      width: 140px;
+      height: 140px;
+      bottom: -50px;
+      left: -50px;
+    }
+
+    .bubble2 {
+      width: 100px;
+      height: 100px;
+      top: 70px;
+      right: -40px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo -->
+  <div class="logo">
+    <i class="fas fa-heartbeat"></i> Early Alert AI
+  </div>
+
+  <!-- Decorative Bubbles -->
+  <div class="bubble bubble1"></div>
+  <div class="bubble bubble2"></div>
+
+  <!-- Form Card -->
+  <div class="form-container">
+    <h2>Enter Your Symptom</h2>
+    <input type="text" id="symptom" placeholder="e.g., Fever, Cough..." />
+  </div>
+
+  <!-- Submit Button Fixed Bottom Right -->
+  <button class="submit-btn" onclick="location.href='/symptoms '">Submit</button>
+  
+
+  <script>
+    function submitSymptom() {
+      const symptom = document.getElementById('symptom').value.trim();
+      if (!symptom) {
+        alert("Please enter a symptom.");
+      } else {
+        alert("Symptom Submitted: " + symptom);
+        // You can replace this with form submission or navigation
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Early Alert AI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa, #e0f7fa);
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #4a148c;
+      color: white;
+      padding: 20px 40px;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 5px solid #ce93d8;
+      position: relative;
+    }
+
+    .container {
+      padding: 50px 60px;
+      text-align: center;
+      color: #333;
+    }
+
+    .container h1 {
+      font-size: 48px;
+      color: #4a148c;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #e1bee7;
+    }
+
+    .container p {
+      font-size: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .decorative-bg {
+      position: absolute;
+      top: 100px;
+      left: -100px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle at center, #81d4fa, #0288d1);
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    .next-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff4081;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: 0.3s ease;
+    }
+
+    .next-btn:hover {
+      background: #f50057;
+    }
+
+    .decorative-elements {
+      position: absolute;
+      top: 10%;
+      right: 10%;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(45deg, #f48fb1, #ba68c8);
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Early Alert AI
+  </header>
+
+  <div class="decorative-bg"></div>
+  <div class="decorative-elements"></div>
+
+  <div class="container">
+    <h1>Protecting Patients at Risk</h1>
+    <p>
+      Early Alert AI is an advanced system designed to identify and monitor patients at high risk of health deterioration.
+      By analyzing clinical data in real-time, it empowers healthcare providers to make proactive, life-saving decisions.
+      Our innovative platform combines machine learning, patient history, and predictive analytics to enhance outcomes and reduce hospital readmissions.
+    </p>
+  </div>
+
+  <button class="next-btn" onclick="location.href='/patientdetail'">Next</button>
+
+</body>
+</html>
